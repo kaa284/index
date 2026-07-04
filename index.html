@@ -514,6 +514,18 @@
     window._echartsInstances = APP.chartInstances;
   }
 
+  function renderDifferenceTooltip(activeYears, firstValue, secondValue) {
+    if (!activeYears || activeYears.length !== 2) return '';
+
+    const first = Number(firstValue);
+    const second = Number(secondValue);
+    if (!isFinite(first) || !isFinite(second) || first === 0) return '';
+
+    const diff = ((second - first) / first) * 100;
+    const color = diff >= 0 ? '#22c55e' : '#f59e0b';
+    return '<div style="margin-top:4px;color:' + color + '">' + (diff >= 0 ? '+' : '') + diff.toFixed(1) + '% (' + activeYears[0] + ' → ' + activeYears[1] + ')</div>';
+  }
+
   function renderChart1(chart, rows, monthsUsed, xLabels, selectedYears) {
     const series = selectedYears.map((year, idx) => {
       const color = getYearColor(year, idx);
@@ -537,7 +549,7 @@
         lineStyle: { width: 3.6, color },
         itemStyle: { color },
         areaStyle: { color: 'rgba(1,196,139,0.12)' },
-        label: { show: true, position: 'top', color: '#F5F6FA', fontSize: 7.5 },
+        label: { show: true, position: 'top', color: '#F5F6FA', fontSize: 15 },
         markPoint: {
           symbolSize: 38,
           label: { show: true, formatter: '{c}', color: '#fff', fontSize: 10 },
@@ -564,18 +576,30 @@
       tooltip: {
         trigger: 'axis',
         backgroundColor: '#E5E7EB',
-        textStyle: { color: '#111827', fontSize: 5 },
+        textStyle: { color: '#111827', fontSize: 10 },
         formatter: function (params) {
           if (!Array.isArray(params) || !params.length) return '';
 
           const xLabel = params[0].axisValueLabel || params[0].axisValue || '';
-          let html = '<div style="font-weight:600;color:#111827;font-size:5px">' + xLabel + '</div>';
+          let html = '<div style="font-weight:600;color:#111827">' + xLabel + '</div>';
 
           const seriesValues = params.filter(param => param.value !== null && param.value !== undefined && param.value !== '');
           seriesValues.forEach(param => {
             const value = Number(param.value);
-            html += '<div style="display:flex;justify-content:space-between;gap:10px;color:#111827;font-size:5px;"><span>' + param.seriesName + '</span><strong>' + value.toLocaleString('ru-RU') + '</strong></div>';
+            html += '<div style="display:flex;justify-content:space-between;gap:10px;color:#111827;"><span>' + param.seriesName + '</span><strong>' + value.toLocaleString('ru-RU') + '</strong></div>';
           });
+
+          const activeYears = getActiveYears().sort((a, b) => a - b);
+          if (activeYears.length === 2) {
+            const firstYear = String(activeYears[0]);
+            const secondYear = String(activeYears[1]);
+            const firstValue = seriesValues.find(param => String(param.seriesName) === firstYear);
+            const secondValue = seriesValues.find(param => String(param.seriesName) === secondYear);
+
+            if (firstValue && secondValue) {
+              html += renderDifferenceTooltip(activeYears, firstValue.value, secondValue.value) || '<div style="margin-top:4px;color:#FEDC41">—</div>';
+            }
+          }
 
           return html;
         }
