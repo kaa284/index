@@ -288,7 +288,6 @@
     return YEAR_COLOR_MAP[year] || YEAR_COLORS[index % YEAR_COLORS.length];
   }
 
-  // ИЗМЕНЕНИЕ 3: Добавлено умножение на 100
   function getAveragePercentValue(rows) {
     if (!rows || !rows.length) return 0;
     const values = rows.map(item => Number(item.value) || 0).filter(value => Number.isFinite(value));
@@ -545,7 +544,6 @@
     return '<div style="margin-top:4px;color:' + color + '">' + (diff >= 0 ? '+' : '') + diff.toFixed(1) + '% (' + activeYears[0] + ' → ' + activeYears[1] + ')</div>';
   }
 
-  // ИЗМЕНЕНИЕ 4: Цвет средней линии соответствует цвету основной линии, добавлен offset для подписей
   function renderChart1(chart, rows, monthsUsed, xLabels, selectedYears) {
     const series = selectedYears.map((year, idx) => {
       const color = getYearColor(year, idx);
@@ -684,7 +682,7 @@
     });
   }
 
-  // ИЗМЕНЕНИЕ 2: Круги разными цветами - outerColor и innerColor
+  // ИЗМЕНЕНИЕ Chart #3: Для одного года - 1 круг, для двух лет - 2 концентрических круга
   function renderChart3(rows, selectedYears) {
     const container = document.getElementById('chart3');
     if (!container) return;
@@ -709,17 +707,18 @@
       return echarts.init(pieDom);
     };
 
-    const buildAverageData = (year, averageValue) => {
-      const percent = Math.max(0, Math.min(100, Number(averageValue) || 0));
-      return [
-        { name: 'Средний %', value: percent },
-        { name: 'Остальное', value: 100 - percent }
-      ];
-    };
-
     const getAveragePercent = year => {
       const yearRows = rows.filter(r => r.year === year);
       return getAveragePercentValue(yearRows);
+    };
+
+    const buildSingleYearData = (year) => {
+      const avgPercent = getAveragePercent(year);
+      const percent = Math.max(0, Math.min(100, Number(avgPercent) || 0));
+      return [
+        { name: String(year), value: percent },
+        { name: 'Остаток', value: 100 - percent }
+      ];
     };
 
     if (years.length === 1) {
@@ -728,18 +727,17 @@
       const pieChart = renderPieChart(String(year), 'pie-single', getAveragePercent(year));
       if (!pieChart) return;
 
-      const data = buildAverageData(year, getAveragePercent(year));
+      const data = buildSingleYearData(year);
       pieChart.setOption({
-        color: [yearColor, '#334155'],
+        color: [yearColor, '#64748b'],
         animation: true,
         animationDuration: 800,
         tooltip: {
           trigger: 'item',
           formatter: function (params) {
-            const averageValue = getAveragePercent(year);
             const label = params.name || '';
             const value = Number(params.value || 0);
-            return '<div style="font-weight:600">' + label + '</div><div>Значение: ' + value.toFixed(1) + '%</div><div>Средний % за период: ' + averageValue.toFixed(1) + '%</div>';
+            return '<div style="font-weight:600">' + label + '</div><div>Значение: ' + value.toFixed(1) + '%</div>';
           }
         },
         series: [{
@@ -756,18 +754,20 @@
       return;
     }
 
-    const outerYear = years[0];
-    const innerYear = years[1];
-    const outerColor = getYearColor(outerYear, 0);
-    const innerColor = getYearColor(innerYear, 1);
-    const pieChart = renderPieChart(outerYear + ' vs ' + innerYear, 'pie-combined', (getAveragePercent(outerYear) + getAveragePercent(innerYear)) / 2);
+    // Для двух лет - два концентрических круга
+    const year1 = years[0]; // 2025 (внутренний)
+    const year2 = years[1]; // 2026 (внешний)
+    const avg1 = getAveragePercent(year1);
+    const avg2 = getAveragePercent(year2);
+    
+    const pieChart = renderPieChart(year1 + ' vs ' + year2, 'pie-combined', (avg1 + avg2) / 2);
     if (!pieChart) return;
 
-    const outerData = buildAverageData(outerYear, getAveragePercent(outerYear));
-    const innerData = buildAverageData(innerYear, getAveragePercent(innerYear));
+    const data1 = buildSingleYearData(year1);
+    const data2 = buildSingleYearData(year2);
 
     pieChart.setOption({
-      color: [outerColor, innerColor],
+      color: ['#00B0FF', '#FFD54F', '#64748b'],
       animation: true,
       animationDuration: 800,
       tooltip: {
@@ -776,31 +776,28 @@
           const label = params.name || '';
           const value = Number(params.value || 0);
           const yearLabel = params.seriesName || '';
-          const yearRows = rows.filter(r => r.year === Number(yearLabel));
-          const averageValue = getAveragePercentValue(yearRows);
-          let html = '<div style="font-weight:600">' + label + ' (' + yearLabel + ')</div><div>Значение: ' + value.toFixed(1) + '%</div><div>Средний % за период: ' + averageValue.toFixed(1) + '%</div>';
-
+          let html = '<div style="font-weight:600">' + label + ' (' + yearLabel + ')</div><div>Значение: ' + value.toFixed(1) + '%</div>';
           return html;
         }
       },
       series: [
         {
-          name: String(outerYear),
+          name: String(year2),
           type: 'pie',
           radius: ['50%', '80%'],
           avoidLabelOverlap: false,
           label: { show: false },
           itemStyle: { borderRadius: 6, borderColor: '#020617', borderWidth: 2 },
-          data: outerData
+          data: data2
         },
         {
-          name: String(innerYear),
+          name: String(year1),
           type: 'pie',
           radius: ['25%', '45%'],
           avoidLabelOverlap: false,
           label: { show: false },
           itemStyle: { borderRadius: 6, borderColor: '#020617', borderWidth: 2 },
-          data: innerData
+          data: data1
         }
       ]
     });
