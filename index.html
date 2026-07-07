@@ -130,7 +130,7 @@
         <h1 class="text-2xl font-semibold text-white"># Департамент Сервиса Dashboard</h1>
       </div>
       <div class="text-center">
-        <p class="text-xs text-slate-400">Отчёт по департаментам. 1-е полугодие</p>
+        <p style="font-size: 15px;" class="text-slate-400">Отчёт по департаментам. 1-е полугодие</p>
       </div>
       <div></div>
     </header>
@@ -179,33 +179,33 @@
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
           <div class="card px-3 py-2.5">
             <div class="text-[15px] text-slate-400 leading-4">Доставка · выбранные периоды</div>
-            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-delivery-val" class="text-softBg">—</span> · Макс: <span id="kpi-delivery-top" class="text-accentYellow">—</span></div>
+            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-delivery-val" class="text-softBg">—</span> · Макс: <span id="kpi-delivery-top" class="text-accentYellow">—</span> · Мин: <span id="kpi-delivery-min" class="text-accentPink">—</span></div>
           </div>
           <div class="card px-3 py-2.5">
             <div class="text-[15px] text-slate-400 leading-4">Установка · выбранные периоды</div>
-            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-installation-val" class="text-softBg">—</span> · Макс: <span id="kpi-installation-top" class="text-accentYellow">—</span></div>
+            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-installation-val" class="text-softBg">—</span> · Макс: <span id="kpi-installation-top" class="text-accentYellow">—</span> · Мин: <span id="kpi-installation-min" class="text-accentPink">—</span></div>
           </div>
           <div class="card px-3 py-2.5">
             <div class="text-[15px] text-slate-400 leading-4">ОРК · выбранные периоды</div>
-            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-customer-val" class="text-softBg">—</span> · Макс: <span id="kpi-customer-top" class="text-accentYellow">—</span></div>
+            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-customer-val" class="text-softBg">—</span> · Макс: <span id="kpi-customer-top" class="text-accentYellow">—</span> · Мин: <span id="kpi-customer-min" class="text-accentPink">—</span></div>
           </div>
           <div class="card px-3 py-2.5">
             <div class="text-[15px] text-slate-400 leading-4">Call центр · выбранные периоды</div>
-            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-call-center-val" class="text-softBg">—</span> · Макс: <span id="kpi-call-center-top" class="text-accentYellow">—</span></div>
+            <div class="text-[15px] text-grayText leading-4">Значение: <span id="kpi-call-center-val" class="text-softBg">—</span> · Макс: <span id="kpi-call-center-top" class="text-accentYellow">—</span> · Мин: <span id="kpi-call-center-min" class="text-accentPink">—</span></div>
           </div>
         </section>
 
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 text-xs">
           <div class="card px-3 py-2.5">
-            <div class="text-[10px] text-slate-400 mb-1">Сумма · Chart #1</div>
+            <div class="text-[15px] text-slate-400 mb-1">Сумма · Chart #1</div>
             <div class="text-lg font-semibold text-primary" id="total-chart1">—</div>
           </div>
           <div class="card px-3 py-2.5">
-            <div class="text-[10px] text-slate-400 mb-1">Сумма · Chart #2</div>
+            <div class="text-[15px] text-slate-400 mb-1">Сумма · Chart #2</div>
             <div class="text-lg font-semibold text-accentYellow" id="total-chart2">—</div>
           </div>
           <div class="card px-3 py-2.5">
-            <div class="text-[10px] text-slate-400 mb-1">Средний % · Chart #3</div>
+            <div class="text-[15px] text-slate-400 mb-1">Средний % · Chart #3</div>
             <div class="text-lg font-semibold text-accentPink" id="total-chart3">—</div>
           </div>
         </section>
@@ -213,7 +213,7 @@
         <section class="flex flex-col gap-4">
           <div class="card p-4">
             <div class="flex items-center justify-between mb-2">
-              <div class="text-[11px] text-slate-400">Chart #1 · Indicator</div>
+              <div class="text-[15px] text-slate-400" id="chart1-title">Chart #1 · Indicator</div>
             </div>
             <div id="chart1" style="height:360px;width:100%;"></div>
           </div>
@@ -221,13 +221,13 @@
           <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-4">
             <div class="card p-4">
               <div class="flex items-center justify-between mb-2">
-                <div class="text-[11px] text-slate-400">Chart #2 · Столбчатый по годам</div>
+                <div class="text-[15px] text-slate-400" id="chart2-title">Chart #2 · Столбчатый по годам</div>
               </div>
               <div id="chart2" style="height:220px;width:100%;"></div>
             </div>
             <div class="card p-4">
               <div class="flex items-center justify-between mb-2">
-                <div class="text-[11px] text-slate-400">Chart #3 · Доли по годам</div>
+                <div class="text-[15px] text-slate-400" id="chart3-title">Chart #3 · Доли по годам</div>
               </div>
               <div id="chart3" class="w-full h-full flex flex-wrap gap-3"></div>
             </div>
@@ -288,11 +288,12 @@
     return YEAR_COLOR_MAP[year] || YEAR_COLORS[index % YEAR_COLORS.length];
   }
 
+  // ИЗМЕНЕНИЕ 3: Добавлено умножение на 100
   function getAveragePercentValue(rows) {
     if (!rows || !rows.length) return 0;
     const values = rows.map(item => Number(item.value) || 0).filter(value => Number.isFinite(value));
     if (!values.length) return 0;
-    return values.reduce((acc, value) => acc + value, 0) / values.length;
+    return (values.reduce((acc, value) => acc + value, 0) / values.length) * 100;
   }
 
   function parseDataToApp(dataArray) {
@@ -448,18 +449,21 @@
 
     const kpiRowsByDept = deptCode => APP.raw.filter(r => r.dept === deptCode && inSelection(r) && r.chart === 1);
     const kpiMap = {
-      'Delivery': { valId: 'kpi-delivery-val', topId: 'kpi-delivery-top' },
-      'Installation': { valId: 'kpi-installation-val', topId: 'kpi-installation-top' },
-      'Customer': { valId: 'kpi-customer-val', topId: 'kpi-customer-top' },
-      'Call Center': { valId: 'kpi-call-center-val', topId: 'kpi-call-center-top' }
+      'Delivery': { valId: 'kpi-delivery-val', topId: 'kpi-delivery-top', minId: 'kpi-delivery-min' },
+      'Installation': { valId: 'kpi-installation-val', topId: 'kpi-installation-top', minId: 'kpi-installation-min' },
+      'Customer': { valId: 'kpi-customer-val', topId: 'kpi-customer-top', minId: 'kpi-customer-min' },
+      'Call Center': { valId: 'kpi-call-center-val', topId: 'kpi-call-center-top', minId: 'kpi-call-center-min' }
     };
 
     Object.keys(kpiMap).forEach(code => {
       const rows = kpiRowsByDept(code);
       const sum = rows.reduce((acc, item) => acc + item.value, 0);
       const max = rows.reduce((acc, item) => Math.max(acc, item.value), 0) || 0;
+      const min = rows.length > 0 ? rows.reduce((acc, item) => Math.min(acc, item.value), Infinity) : 0;
+      
       document.getElementById(kpiMap[code].valId).textContent = sum ? sum.toLocaleString('ru-RU') : '0';
       document.getElementById(kpiMap[code].topId).textContent = max ? max.toLocaleString('ru-RU') : '0';
+      document.getElementById(kpiMap[code].minId).textContent = (min !== Infinity) ? min.toLocaleString('ru-RU') : '0';
     });
 
     const rowsForDept = APP.raw.filter(r => r.dept === dept && inSelection(r));
@@ -474,7 +478,22 @@
     const chart3Average = getAveragePercentValue(byChart[3]).toFixed(1);
     document.getElementById('total-chart3').textContent = chart3Average + '%';
 
+    updateChartTitles(byChart);
     renderCharts(byChart);
+  }
+
+  function updateChartTitles(byChart) {
+    const chart1Row = byChart[1] && byChart[1][0];
+    const chart1Title = chart1Row ? chart1Row.indicator : 'Chart #1';
+    document.getElementById('chart1-title').textContent = `Chart #1 · ${chart1Title || 'Indicator'}`;
+
+    const chart2Row = byChart[2] && byChart[2][0];
+    const chart2Title = chart2Row ? chart2Row.indicator : 'Chart #2';
+    document.getElementById('chart2-title').textContent = `Chart #2 · ${chart2Title || 'Столбчатый по годам'}`;
+
+    const chart3Row = byChart[3] && byChart[3][0];
+    const chart3Title = chart3Row ? chart3Row.indicator : 'Chart #3';
+    document.getElementById('chart3-title').textContent = `Chart #3 · ${chart3Title || 'Доли по годам'}`;
   }
 
   function getMonthsUsed(rows) {
@@ -526,6 +545,7 @@
     return '<div style="margin-top:4px;color:' + color + '">' + (diff >= 0 ? '+' : '') + diff.toFixed(1) + '% (' + activeYears[0] + ' → ' + activeYears[1] + ')</div>';
   }
 
+  // ИЗМЕНЕНИЕ 4: Цвет средней линии соответствует цвету основной линии, добавлен offset для подписей
   function renderChart1(chart, rows, monthsUsed, xLabels, selectedYears) {
     const series = selectedYears.map((year, idx) => {
       const color = getYearColor(year, idx);
@@ -549,7 +569,7 @@
         lineStyle: { width: 3.6, color },
         itemStyle: { color },
         areaStyle: { color: 'rgba(1,196,139,0.12)' },
-        label: { show: true, position: 'top', color: '#F5F6FA', fontSize: 15 },
+        label: { show: true, position: 'top', color: '#F5F6FA', fontSize: 12, offset: [0, -15] },
         markPoint: {
           symbolSize: 38,
           label: { show: true, formatter: '{c}', color: '#fff', fontSize: 10 },
@@ -560,9 +580,9 @@
         },
         markLine: {
           silent: true,
-          lineStyle: { type: 'dashed', color: '#FEDC41', width: 1.2 },
+          lineStyle: { type: 'dashed', color: color, width: 1.2 },
           data: [{ type: 'average', name: 'Среднее' }],
-          label: { formatter: 'Среднее', color: '#FEDC41', fontSize: 10 }
+          label: { formatter: 'Среднее', color: color, fontSize: 10 }
         },
         data: values
       };
@@ -664,6 +684,7 @@
     });
   }
 
+  // ИЗМЕНЕНИЕ 2: Круги разными цветами - outerColor и innerColor
   function renderChart3(rows, selectedYears) {
     const container = document.getElementById('chart3');
     if (!container) return;
@@ -678,8 +699,8 @@
 
     const renderPieChart = (title, chartId, averageValue) => {
       const tile = document.createElement('div');
-      tile.className = 'chart3-tile w-full';
-      tile.innerHTML = '<div class="text-[11px] text-slate-400 mb-1">' + title + '</div><div class="text-[10px] text-accentPink mb-1">Средний %: ' + Number(averageValue || 0).toFixed(1) + '%</div><div id="' + chartId + '" style="flex:1;width:100%;"></div>';
+      tile.className = 'chart3-tile';
+      tile.innerHTML = '<div class="text-[11px] text-slate-400 mb-1">' + title + '</div><div class="text-[10px] text-accentPink mb-1">Средний %: ' + Number(averageValue || 0).toFixed(1) + '%</div><div id="' + chartId + '" style="height:180px;width:100%;"></div>';
       container.appendChild(tile);
       const pieDom = document.getElementById(chartId);
       if (!pieDom) return null;
@@ -724,7 +745,7 @@
         series: [{
           name: String(year),
           type: 'pie',
-          radius: ['48%', '78%'],
+          radius: ['45%', '75%'],
           avoidLabelOverlap: false,
           label: { show: false },
           itemStyle: { borderRadius: 6, borderColor: '#020617', borderWidth: 2 },
@@ -766,7 +787,7 @@
         {
           name: String(outerYear),
           type: 'pie',
-          radius: ['52%', '82%'],
+          radius: ['50%', '80%'],
           avoidLabelOverlap: false,
           label: { show: false },
           itemStyle: { borderRadius: 6, borderColor: '#020617', borderWidth: 2 },
@@ -775,7 +796,7 @@
         {
           name: String(innerYear),
           type: 'pie',
-          radius: ['28%', '48%'],
+          radius: ['25%', '45%'],
           avoidLabelOverlap: false,
           label: { show: false },
           itemStyle: { borderRadius: 6, borderColor: '#020617', borderWidth: 2 },
@@ -840,24 +861,32 @@
     try {
       google.script.run
         .withSuccessHandler(function (res) {
-          if (res && res.ok) {
+          console.log("Ответ от getDepartmentData:", res);
+          
+          if (res && res.ok && res.data) {
             setTimeout(function () {
               parseDataToApp(res.data);
+              console.log("APP.raw после парсинга:", APP.raw);
+              console.log("Найденные годы:", Array.from(APP.years));
+              console.log("Найденные месяцы:", Array.from(APP.months));
+              
               renderYearMonthControls();
               const firstBtn = document.querySelector('nav button[data-dept="' + APP.currentDept + '"]');
               if (firstBtn) firstBtn.classList.add('concave', 'bg-slate-700', 'text-white');
               applyFiltersAndRender();
             }, 400);
           } else {
-            alert('Ошибка чтения данных из Dashboard: ' + (res && res.error ? res.error : 'unknown'));
+            alert('Ошибка: ' + (res && res.error ? res.error : 'Неизвестная ошибка'));
           }
         })
         .withFailureHandler(function (err) {
-          alert('Не удалось подключиться к Apps Script: ' + err);
+          alert('Ошибка подключения: ' + err);
+          console.error(err);
         })
         .getDepartmentData();
     } catch (e) {
       alert('google.script.run недоступен. Открой дашборд как Web App или из меню Sheets.');
+      console.error(e);
     }
   });
 </script>
